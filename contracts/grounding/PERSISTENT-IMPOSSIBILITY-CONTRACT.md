@@ -105,3 +105,16 @@ Run Lean 4.30.0, the axiom gate and all workflow shell steps. Exercise guards
 with deliberate violations outside the working tree. Record adverse findings,
 classical dependencies and any deviations. Leave accepted-cut counts and
 promotion text on main unchanged pending a separate promotion decision.
+
+## 7. Follow-up test before its implementation
+
+The three-world example raises a sharper question. What extra information
+is necessary and sufficient to keep the original observation and answer
+every one-step impossibility question? Test the pair consisting of the
+observation and the set of available next observations. Prove exactness
+by agreement on all questions, so any reading that preserves those answers
+and the old observation must separate every pair it separates.
+Test when no refinement is needed, and whether then persistence survives
+adding the answers. This is a claim about distinctions, without a choice
+of code, bit count or physical memory. This extension was formulated after
+the core tests, before its own implementation.

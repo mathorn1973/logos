@@ -127,3 +127,88 @@ the accessible worlds. Test whether uniform recovery for all predicates
 at a root with even one successor implies double-negation elimination for
 arbitrary propositions by taking P constant. This last comparison concerns
 the logic of the inference, not a new premise about worlds.
+
+## 9. Outcome, limits and review
+
+The implementation is at `cbff2c28794c7ed7a8822edece8ef512d5ef8051`. The targets
+in sections 2 to 4, 7 and 8 hold. No premise has been adopted about reality.
+
+### Named impossibility
+
+`impossible_iff_box_not` follows by unfolding the modal definitions and using
+the rules for negation and existence. Keeping a prohibition across a step
+is a further condition. By `persists_iff`, no observation available two steps
+out may be new relative to the one-step observations. For identity observation
+this is precisely transitivity at the source. In the other direction,
+`recover_iff` asks that every one-step observation be available in two steps.
+`OneStep` shows that even transitivity and seriality do not give this.
+`along_path` assumes persistence at every source.
+
+`impossible_failure_iff` gives necessity of double negation. Pointwise stability
+on the accessible worlds suffices for the positive conclusion. With any successor,
+positive recovery for all predicates is equivalent to double-negation elimination
+for propositions (`positive_recovery_iff_dne`). The reverse test uses a constant
+predicate. The equivalence uses no axioms. This is an account of the logical
+strength of an inference. No independence result about the foundations of Lean
+is claimed.
+
+### Losing the name
+
+`uniform_iff_covers` holds with unrestricted questions on the chosen observations.
+If no name works everywhere, choose one possible observation for each question.
+An alternative seeing them all would lack a prohibition. Conversely a family
+without such an observer refutes uniformity with singleton questions.
+`all_uniform_iff` takes the entire union of observations as the index type
+when it is nonempty. With no alternatives and a nonempty set of names the result
+is vacuous. With no names, uniformity holds precisely if there is an alternative.
+When the root sees itself and its prohibitions persist, the premise itself gives
+a name at the root (`uniform_of_self_of_persists`).
+
+`Split` preserves named impossibilities and fails uniformity. `Refined` has a
+common observer for every observation map but fails persistence with identity.
+In `Order.Up`, zero sees all numbers but the whole group has no common target.
+In `Order.Down`, every nonempty group has a least member seen by all members,
+but nobody sees all numbers. Its finite tests hold and its Nat test fails.
+The audit identifies the target predicate with the test of #45 by definitional
+equality. Both order examples have a root outside the alternatives.
+
+For any inhabited J, `Size.exists_separation` uses worlds listing J many
+Boolean functions on J. Every J-indexed list is available as one alternative.
+For each list, flipping each function at its own index gives a missing function.
+Yet every function appears on a constant list. These are different examples
+as J varies. The size result places no lower bound on the tests needed for
+a particular finite frame.
+
+### Limits of a reading
+
+`next_view_iff` and `least_view` identify exactly the distinctions needed to retain
+the current observation and every one-step impossibility answer. Observations
+already agreeing on successor sets need no extra information. In that case
+`persists_next_view` gives a sufficient condition for retaining persistence after
+refinement. There is no converse claim and no minimality claim for arbitrary
+depth. The middle and last states of `Refined` agree in color but disagree on
+whether the root color is impossible. The refined test fails.
+
+In `Separate`, exactly one of two candidates exists at every alternative.
+Both candidates are contingent and neither is necessary. They coexist only
+at a world inaccessible from the actual world. The necessity is of a
+proposition about the pair. No extra entity is introduced for that proposition.
+
+### Checks
+
+A separate AI reader reviewed the core through section 7 and the finite and
+size models, excluding the order models that reader wrote. The review found
+no strengthened premise and emphasized the limits of the one-step claim and
+the inaccessible world. Section 8 was added subsequently. No human review
+is recorded. The reading of these formal objects remains open.
+
+A fresh worktree at the implementation commit passed the pinned Lean 4.30.0
+build (87 jobs, no packages) and all 47 shell steps on aarch64 Linux. The
+same 18 warnings occur on the base. The axiom gate checked 3502 declarations.
+The dedicated audit pins 14 boundaries and prints all 91 new library theorems.
+68 use no axioms, one uses only propext, and 22 use propext, Classical.choice
+and Quot.sound. The observer sufficiency proof, the self-access argument and
+the exclusive relation in Separate use no axioms. The general coverage test
+uses classical reasoning and selection of witnesses. Both new guards passed
+on the clean tree and rejected all 14 seeded violations. These are local
+results. This research cut has not been submitted for promotion.

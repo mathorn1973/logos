@@ -118,3 +118,12 @@ Test when no refinement is needed, and whether then persistence survives
 adding the answers. This is a claim about distinctions, without a choice
 of code, bit count or physical memory. This extension was formulated after
 the core tests, before its own implementation.
+
+## 8. Logical strength test before its implementation
+
+For the question asking for failure of P, distinguish necessity of the
+double negation from necessity of P. Prove the latter under stability at
+the accessible worlds. Test whether uniform recovery for all predicates
+at a root with even one successor implies double-negation elimination for
+arbitrary propositions by taking P constant. This last comparison concerns
+the logic of the inference, not a new premise about worlds.

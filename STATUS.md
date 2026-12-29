@@ -3,11 +3,11 @@
 ```text
 PROGRAM     LOGOS
 STATE       FORMAL LABORATORY
-MAIN        18 accepted cuts: 14 on the grounding line, 1 on the Goedel-Scott line,
+MAIN        19 accepted cuts: 15 on the grounding line, 1 on the Goedel-Scott line,
             3 on the semantic self-reference side line
 OPEN        none
-FOCUS       none open; the grounding line's residue is philosophical, apart from one
-            formal item listed in MAP.md section 9
+FOCUS       none open; the grounding line's residue is philosophical, apart from two
+            formal items listed in MAP.md section 9
 AUTHORITY   none; no released theorem catalogue exists yet
 CANON       none
 LICENSE     MIT; copyright 2026 A. M. Thorn
@@ -47,6 +47,7 @@ grounding line
   a4-fact-independence-1         #24   A4-FACT-INDEPENDENCE-CONTRACT.md         A4FactIndependenceAudit
   totality-constitution-1        #33   TOTALITY-CONSTITUTION-CONTRACT.md        TotalityConstitutionAudit
   necessitation-1                #39   NECESSITATION-CONTRACT.md                NecessitationAudit
+  necessary-contingency-1        #43   NECESSARY-CONTINGENCY-CONTRACT.md        NecessaryContingencyAudit
 
 Goedel-Scott line
   scott-collapse-1               #36   SCOTT-COLLAPSE-CONTRACT.md               ScottCollapseAudit
@@ -95,6 +96,24 @@ The countermodel shows exactly what answering yes permits: a wholly contingent r
 #### No brute modality
 
 `grounded-modality-1` states it precisely: every accessible failure of a fact has an actual condition licensing it. It is a premise of a new axis, not a new route to the conclusion, and on its own it does not close the fork.
+
+`necessary-contingency-1` stands beside it and uses no conditions. Under shared alternatives the
+possible failure of a fact is itself a necessary fact, whether or not it is licensed. No theorem
+connects the two cuts.
+
+#### Shared alternatives
+
+Commitment, confined to `necessary-contingency-1`. No result outside that cut depends on it.
+
+`SharedAlternatives`: every world accessible from the actual world accesses every world
+accessible from the actual world. It is exactly principle 5 at the actual world, and strictly
+weaker than a Euclidean frame. It is a claim about what "possibly" means, and it fails when what
+is possible depends on where one stands (`Fork`). Under it the contingency of a thing and the
+possible failure of a fact are necessary facts, in `bruteModel` and under `BruteTotality` too.
+It is independent of the foundation package in both directions; against local sufficient
+explanation only one direction is recorded. It is not a route to a necessary reality. A
+necessary fact of this kind is fixed by the frame, and the two premises that would put an entity
+where it holds are each equivalent to their own conclusion.
 
 #### The constitution law for the totality fact
 
@@ -164,6 +183,17 @@ With such a link there is an accessible world where the source exists and the ta
 question is whether the source then explains why the target obtains rather than fails, or
 whether the link is itself a brute element. The formal layer states the constraint and leaves the
 question open.
+
+#### Whether a fact that cannot fail requires anything that exists
+
+*Philosophical question, not a premise. Opened by `necessary-contingency-1`.*
+
+Under shared alternatives, that a thing might not have existed is a necessary fact. In
+`bruteModel` it holds at a world where nothing exists. Requiring some entity wherever such a
+fact holds is exactly requiring that no alternative be empty. Requiring the same entity at every
+such alternative is exactly requiring a necessary entity, and that entity may still ground
+nothing (`Beside`). So the formal layer can state the requirement only as its own conclusion.
+Whether truths about what is possible need something that exists is left open.
 
 #### Whether the middle disjunct deserves the name
 
@@ -237,6 +267,10 @@ the Goedel-Scott line imports only the logic layer; its seam is    scott-collaps
 the necessitation cut declares no record, nothing outside it       necessitation-1
   imports it, and it names no identifier of the constitution
   law, of W (ContingencyWitness), of A3 or of A6-A8
+the necessary contingency cut declares no record, nothing          necessary-contingency-1
+  outside it imports it, and it names no identifier of the
+  constitution law, of W (ContingencyWitness), of an explanation
+  relation, of a licensing condition, of A3 or of A6-A8
 ```
 
 ## Open stack

@@ -118,3 +118,16 @@ After successful checks and promotion, update MAP, STATUS, the grounding changel
 and this status line. State the validity quantifiers and finite/infinite distinction.
 The original licensing and self-citation questions stay open. Revise the short answer
 only to the extent the results warrant. Record deviations and review below.
+
+## 7. Additional acceptance test before implementing it
+
+Section 2.4 tests validity by varying the table. A subsequent question is whether
+the failure also leaves a trace **inside the original model**. Starting at any given
+candidate in a strong countermodel, construct a sequence of candidates and accessible
+absences in the unchanged table. Each next candidate is a companion of its predecessor.
+Each next world fails to see the preceding world. Repetition is allowed. Prove also
+that testing all tables on the single carrier Nat suffices for every nonempty carrier.
+No new frame hypotheses. This addition was proposed after the initial frame proofs.
+
+The only permitted change to the historical import boundary of #43 is the one
+specified in section 5. Append it explicitly to the old contract.

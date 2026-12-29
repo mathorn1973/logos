@@ -23,7 +23,10 @@ Every statement below is relative to the definitions and premises stated in this
    entity (`necessary-contingency-1`). With this frame condition and a nonempty entity domain,
    the two requirements studied there reduce to different conclusions. The weak one says that
    every alternative is inhabited. The strong one says that one and the same entity exists at
-   every alternative.
+   every alternative. The exact tests for these two reductions are weaker than shared
+   alternatives. For the strong one to work on all nonempty domains and all existence tables,
+   every nonempty group of alternatives must contain a world accessible from every member
+   of that group (`absence-bridges-1`, MAP section 7).
 
 2. **What forces it is a principle of sufficient reason, in one of two forms, and neither form
    implies the other** (`a4-fact-independence-1`, under a shared hypothesis schema).

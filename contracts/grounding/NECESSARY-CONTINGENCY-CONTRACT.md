@@ -421,7 +421,99 @@ T14  the closure wording of section 11 is settled with the owner before merge
 
 ## 10. Outcome
 
-Empty until implementation.
+Added after implementation. Sections 0 to 9 and 11 are unchanged since the contract commit.
+
+```text
+5.1   holds; classical, no premise; the statement for existence is an instance of the
+      logic-layer lemma
+5.2   holds; the first five statements axiom-free, the last two classical; the three
+      instances are proved from the general lemma; one helper is added,
+      possiblyAbsent_of_not_necessary (classical, no premise)
+5.3   holds; the statements about bruteModel are axiom-free, those about IM, IFM and IR
+      use propext only; for IM the possible absence of every entity is a necessary fact
+5.4   Fork and ForkGrounded exhibited; the three non-redundancy statements hold over all
+      models in Type; the statement that reuses BruteTotality holds
+5.5   holds; all three statements axiom-free
+5.6   Relay and Beside exhibited; the three non-redundancy statements hold over all
+      models in Type
+T1-T13  pass; Logos/NecessaryContingencyAudit.lean prints the axioms of all 88 theorems
+      of the cut (51 axiom-free, 30 propext only, 7 classical); the only changes to
+      pre-existing files are four import lines in Logos.lean and the new steps of the
+      workflow
+T14   see section 11: the owner asked for the cut to be taken through merge in the
+      same session and did not ask for a change of wording
+```
+
+By section 6 that is the first row. The predictions named in section 0 held.
+
+**No independent review was done.** Earlier cuts record a review by someone who had not written
+the implementation. Here the author of the implementation reviewed it, before any Lean of the
+cut was pushed. That is a weaker check, and the cut should be read with that in mind. The
+review found the following. Each is recorded here rather than absorbed.
+
+**1. Section 11 says more than 5.5 shows.** The proposed sentence for `README.md` ends "the
+premises that would turn one into the other are equivalent to that conclusion". Read plainly
+that is a claim about every premise that could bridge a necessary fact and a necessary entity.
+5.5 is about the two predicates of this cut and nothing else. At closure the sentence names
+them. Section 6, last row, already said the wording would be weakened if the dead end turned
+out narrower than stated; this is the same correction made before anyone had to exhibit a
+counterexample.
+
+**2. "Weakest frame condition" was an adjective.** Section 3 calls `SharedAlternatives` the
+weakest frame condition and gives only the implication from `Euclidean`. Two results were
+added. `sharedAlternatives_iff_principle5_at_actual`: the condition holds exactly when
+principle 5 holds at the actual world for every formula, so nothing weaker gives 5.2 in that
+generality. Its direction from the principle to the frame condition instantiates the principle
+at a formula that names a world, which `Formula` allows; a reader who admits only formulas
+that name no world is not given that direction. `SharedNotEuclidean`, with
+`sharedAlternatives_does_not_give_euclidean`: the condition is strictly weaker than
+Euclideanness, on a model whose entity is contingent.
+
+**3. A weaker hypothesis suffices in 5.5.** The forward directions do not need a possibly
+absent entity. They need only that an entity exists
+(`no_empty_alternative_of_inhabited_of_nonempty`, `exists_necessary_of_accompanied_of_nonempty`;
+classical). The converse directions need no premise at all
+(`absenceFactsInhabited_of_no_empty_alternative`, `absenceFactsAccompanied_of_exists_necessary`).
+The equivalences of 5.5 stand as stated; these four take them apart.
+
+**4. The hypotheses of 5.5 had no models.** Added after review, each with non-redundancy
+statements over all models in `Type`. `DeadEnd`: without shared alternatives both bridges hold
+while an alternative is empty and no entity is necessary
+(`sharedAlternatives_needed_for_weak_bridge`, `sharedAlternatives_needed_for_strong_bridge`).
+`Nobody`: with shared alternatives and no entity at all both bridges hold vacuously and both
+conclusions fail (`entity_needed_for_weak_bridge`, `entity_needed_for_strong_bridge`).
+
+**5. What 5.2 and 5.3 are.** 5.2 is a property of the frame condition. Under shared
+alternatives every possibility statement is necessary, whatever it is about. So 5.3 says
+nothing about the two accepted models beyond their frames, and nothing that their authors could
+not have read off. What the cut adds for the programme is the placement: answer 1 of
+`README.md` stated the consistency of pure contingency without this qualification.
+
+**6. Facts about what is not there.** A fact of `possibleAbsence` holds of an entity also at
+worlds where that entity does not exist; in `bruteModel` it holds at a world with no entity at
+all. In this language a fact is a world-indexed proposition and nothing requires its subject to
+exist where it holds. The weak bridge is exactly the requirement that such a world have some
+entity, and by 5.5 that is all it is.
+
+**7. Vacuity, recorded.** Nothing is grounded in `Fork`, `Relay`, `Beside`,
+`SharedNotEuclidean`, `DeadEnd` and `Nobody`, so A1 and A2 hold there vacuously wherever they
+are stated. `ForkGrounded` is the one new model with grounding, and its package is not
+vacuous: the root is necessary and the thing is contingent and derived. In `DeadEnd` the second
+world accesses nothing, itself included, and both bridges hold there because nothing is
+possible from it. In `Nobody` both bridges hold because there is no entity. Every model of the
+cut that has shared alternatives, except `SharedNotEuclidean`, is on a frame where every world
+sees every world.
+
+**8. Names.** The namespaces `AcceptedBrute` and `AcceptedBruteTotality` hold statements about
+accepted models and declare no model. `AcceptedBrute` is about `Independence.bruteModel`.
+`AcceptedBruteTotality` is about `TotalityRegress.InternalGround.IM`, `IFM` and `IR`, and its
+one statement about local sufficient explanation uses
+`FactSufficientExplanation.BruteTotality`; a namespace with the same last name exists in
+`Logos.Models.Grounding.ContingentAbsolute`.
+
+**9. One direction stays open.** As 5.4 says, a model with local sufficient explanation and
+without shared alternatives was not attempted. The independence of the frame condition from
+the totality-side principle is recorded in one direction only.
 
 ## 11. Closure wording, proposed
 

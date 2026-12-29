@@ -3,7 +3,7 @@
 ```text
 PROGRAM     LOGOS
 STATE       FORMAL LABORATORY
-MAIN        20 accepted cuts: 16 on the grounding line, 1 on the Goedel-Scott line,
+MAIN        21 accepted cuts: 17 on the grounding line, 1 on the Goedel-Scott line,
             3 on the semantic self-reference side line
 OPEN        none
 FOCUS       none open; the grounding line's residue is philosophical, apart from two
@@ -49,6 +49,7 @@ grounding line
   necessitation-1                #39   NECESSITATION-CONTRACT.md                NecessitationAudit
   necessary-contingency-1        #43   NECESSARY-CONTINGENCY-CONTRACT.md        NecessaryContingencyAudit
   absence-bridges-1              #45   ABSENCE-BRIDGES-CONTRACT.md            AbsenceBridgesAudit
+  persistent-impossibility-1     #47   PERSISTENT-IMPOSSIBILITY-CONTRACT.md   PersistentImpossibilityAudit
 
 Goedel-Scott line
   scott-collapse-1               #36   SCOTT-COLLAPSE-CONTRACT.md               ScottCollapseAudit
@@ -131,6 +132,16 @@ to see itself. The strong test across all nonempty domains requires a common tar
 inside each nonempty group of alternatives. Neither the requirements nor the tests
 are adopted as assumptions about reality. Whether to accept either requirement
 remains open. See MAP section 7 for the fixed-domain and countable cases.
+
+#### Persistence of impossibility
+
+In `persistent-impossibility-1` the observation map is a parameter. Persistence
+at a world says that each of its alternatives offers only observations already
+available from that world. With identity observation this is local transitivity
+(principle 4). Shared alternatives require the opposite inclusion at each
+alternative (principle 5). Neither condition is assumed of reality. Neither
+identifies a licensing condition for a possibility. A common prohibition among
+alternatives requires a separate test when the name may vary (MAP section 7).
 
 #### The constitution law for the totality fact
 
@@ -294,6 +305,9 @@ the absence bridges cut imports only ModalFacts and its own      absence-bridges
   theorem module in the library. Its audit imports Logos.
   Guards check umbrella imports, outside consumers, new records
   and forbidden premises
+the persistence logic imports only FrameConditions. Only its    persistent-impossibility-1
+  entity model adds the grounding language. Guards check
+  imports, consumers, records and forbidden premises
 ```
 
 ## Open stack

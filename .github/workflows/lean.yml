@@ -236,3 +236,29 @@ jobs:
             echo 'ABSENCE-BRIDGES: unexpected declaration or premise.'
             exit 1
           fi
+      - name: Run persistent impossibility audit
+        run: lake env lean -DwarningAsError=true Logos/PersistentImpossibilityAudit.lean
+      - name: Check persistent impossibility imports
+        run: |
+          imports() {
+            grep -E '^[[:space:]]*(public[[:space:]]+)?import\b' "$1"
+          }
+          test "$(imports Logos/Logic/PersistentImpossibility.lean)" = 'import Logos.Logic.FrameConditions'
+          for file in Logos/Models/ImpossibilityOrder.lean Logos/Models/ImpossibilitySize.lean; do
+            test "$(imports "$file")" = 'import Logos.Logic.PersistentImpossibility'
+          done
+          test "$(imports Logos/Models/Grounding/Impossibility.lean)" = "$(printf '%s\n' 'import Logos.Logic.PersistentImpossibility' 'import Logos.Ontology.Grounding.Language')"
+          test "$(imports Logos/PersistentImpossibilityAudit.lean)" = 'import Logos'
+          for module in Logic.PersistentImpossibility Models.Grounding.Impossibility Models.ImpossibilityOrder Models.ImpossibilitySize; do
+            grep -Fxq "import Logos.$module" Logos.lean
+          done
+          if grep -rlE '^[[:space:]]*(public[[:space:]]+)?import\b.*Logos\.(Logic\.PersistentImpossibility|Models\.(Grounding\.Impossibility|ImpossibilityOrder|ImpossibilitySize))\b' Logos --include='*.lean' | grep -vEx 'Logos/Models/(Grounding/Impossibility|ImpossibilityOrder|ImpossibilitySize)\.lean'; then
+            echo 'PERSISTENT-IMPOSSIBILITY: unexpected dependency on the cut.'
+            exit 1
+          fi
+      - name: Check persistent impossibility scope
+        run: |
+          if grep -nE '^[[:space:]]*(structure|class|axiom)\b|Axioms\b|common_ground|created_is_derived|created_nonempty|aseity_essential|ContingencyWitness|ConstitutedTotality|TotalityRequiresMembers|explainsFact|ModalVariationModel|licensesFailure' Logos/Logic/PersistentImpossibility.lean Logos/Models/{Grounding/Impossibility,ImpossibilityOrder,ImpossibilitySize}.lean Logos/PersistentImpossibilityAudit.lean; then
+            echo 'PERSISTENT-IMPOSSIBILITY: unexpected declaration or premise.'
+            exit 1
+          fi

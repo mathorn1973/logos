@@ -78,3 +78,7 @@ import Logos.Models.Grounding.NecessaryContingency
 import Logos.Systems.AbsenceBridges.Theorems
 import Logos.Systems.AbsenceBridges.Sequences
 import Logos.Models.Grounding.AbsenceBridges
+import Logos.Logic.PersistentImpossibility
+import Logos.Models.Grounding.Impossibility
+import Logos.Models.ImpossibilityOrder
+import Logos.Models.ImpossibilitySize

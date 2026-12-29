@@ -562,3 +562,56 @@ confined to this cut, the second open question above, and the cut's CI guards.
 A note for the register entry "No brute modality". Under shared alternatives modal facts are
 necessary on their own. Requiring an existent wherever such a fact holds is equivalent to its
 conclusion. The open question about that premise narrows to the second question above.
+
+## 12. Independent review after closure
+
+Review of `a9a27e80c159c7c344e9df0661d1d35d1526b29e` after PRs #43 and #44. Two AI reviewers
+independent of the implementation checked the Lean statements and proofs, the model definitions
+and the reading in the documents. This was a machine review. It included no human review.
+The review compared the axiom reports for all 88 theorems in the
+[CI run](https://github.com/mathorn1973/logos/actions/runs/52422786049/job/162162644145)
+with section 10. The counts agree. The reviewers found no error in the proofs. Sections 0
+through 11 retain their original wording, including the state of review at promotion.
+
+1. **The two bridges have different conclusions.** Section 5.5 assumes shared alternatives
+   and some possibly absent entity. For both forward implications the classical proofs in
+   section 10, finding 3, need only shared alternatives and `Nonempty M.Entity`. Both converses
+   need no assumptions. `Nobody` refutes both forward implications if the domain can be empty.
+   A nonempty domain does not require anything to exist at the actual world. The weak bridge
+   gives an inhabitant at each alternative. Only the strong one gives the same witness at every
+   alternative. Actual existence of that witness follows if the actual world accesses itself.
+   The two equivalences concern just the predicates of section 3. They impose no restriction on
+   what other requirements can be expressed.
+
+2. **The frame preserves a possibility.** The premise `diamond M.frame phi M.actual` in
+   section 5.2 matters. A possibility of the actual world persists at every alternative.
+   Alternatives may have additional possibilities. For example, let the successors of `a`, `b`
+   and `c` be `{a,b}`, `{a,b,c}` and `{c}` respectively. With `a` actual, shared alternatives
+   hold even though `b` also sees `c`. This illustrates the definition. The modal facts in
+   section 3 depend on the underlying existence or fact valuation as well as accessibility.
+   In `SharedNotEuclidean`, only `outside` accesses `outside`. The comments on the fact carriers
+   and this model have been corrected.
+
+3. **The witnesses do not exhaust the positions.** The two specific models in section 5.3
+   lack a necessary entity. In `Beside` a necessary entity coexists with a contingent ungrounded
+   one. In `TotalityConstitution.Witnessed.ContingentAbsolute` the root is necessary and the
+   totality fact is contingent and unexplained. These are readings of the model definitions
+   and results `root_necessary` and `third_disjunct`.
+
+4. **Licensing remains a separate question.** The final proposal of section 11 to narrow the
+   question about brute modality does not follow. `NoBruteModalVariationAt V p` requires a
+   condition available at the actual world for each accessible failure of `p`. Persistence of
+   the possibility of failure requires no such condition in section 5.2. The register keeps
+   both questions open.
+
+The corrections affect documentation and comments only. No assumption, definition, theorem
+signature or proof of this cut has changed.
+
+## 13. Import amendment for absence-bridges-1
+
+The historical leaf rule in section 8 and test T11 in section 9 have one new
+exception. Only `Logos/Systems/AbsenceBridges/Theorems.lean` may additionally import
+`Logos.Ontology.Grounding.ModalFacts`. It reuses the two definitions under a change
+of existence table. The new proof does not import this cut's logic lemma, theorem
+module or models. CI checks the exception by exact file and import text.
+The restrictions on the original modules and their premises remain in force.

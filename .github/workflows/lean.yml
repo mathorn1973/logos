@@ -195,7 +195,7 @@ jobs:
           fi
       - name: Reject imports of the necessary contingency cut outside its own modules
         run: |
-          if grep -rlE '^import Logos\.(Logic\.ModalStatus|Ontology\.Grounding\.ModalFacts|Systems\.NecessaryContingency|Models\.Grounding\.NecessaryContingency)' Logos --include='*.lean' | grep -vE '^Logos/(Systems/NecessaryContingency/|Models/Grounding/NecessaryContingency\.lean)|^Logos/NecessaryContingencyAudit\.lean'; then
+          if grep -rHE '^import Logos\.(Logic\.ModalStatus|Ontology\.Grounding\.ModalFacts|Systems\.NecessaryContingency|Models\.Grounding\.NecessaryContingency)' Logos --include='*.lean' | grep -vFx 'Logos/Systems/AbsenceBridges/Theorems.lean:import Logos.Ontology.Grounding.ModalFacts' | grep -vE '^Logos/(Systems/NecessaryContingency/|Models/Grounding/NecessaryContingency\.lean)|^Logos/NecessaryContingencyAudit\.lean:'; then
             echo 'NECESSARY-CONTINGENCY: a module outside the cut imports it.'
             exit 1
           fi
@@ -211,5 +211,28 @@ jobs:
           fi
           if grep -nE 'StructuralAxioms|NecessaryGroundAxioms|TranscendenceAxioms|CreationAxioms|EssentialAseityAxioms|common_ground|created_is_derived|created_nonempty|aseity_essential' Logos/Logic/ModalStatus.lean Logos/Ontology/Grounding/ModalFacts.lean Logos/Systems/NecessaryContingency/Theorems.lean Logos/Models/Grounding/NecessaryContingency.lean Logos/NecessaryContingencyAudit.lean; then
             echo 'NECESSARY-CONTINGENCY: A3 or A6-A8 appeared in the cut.'
+            exit 1
+          fi
+      - name: Run absence bridges audit
+        run: lake env lean Logos/AbsenceBridgesAudit.lean
+      - name: Check the import boundary of the absence bridges cut
+        run: |
+          base=Logos/Systems/AbsenceBridges
+          test "$(grep -E '^[[:space:]]*(public[[:space:]]+)?import\b' "$base/Theorems.lean")" = 'import Logos.Ontology.Grounding.ModalFacts'
+          for file in "$base/Sequences.lean" Logos/Models/Grounding/AbsenceBridges.lean; do
+            test "$(grep -E '^[[:space:]]*(public[[:space:]]+)?import\b' "$file")" = 'import Logos.Systems.AbsenceBridges.Theorems'
+          done
+          if grep -rlE '^[[:space:]]*(public[[:space:]]+)?import\b.*Logos\.(Systems|Models\.Grounding)\.AbsenceBridges' Logos --include='*.lean' | grep -vEx 'Logos/(Systems/AbsenceBridges/Sequences|Models/Grounding/AbsenceBridges)\.lean'; then
+            echo 'ABSENCE-BRIDGES: unexpected consumer of the cut.'
+            exit 1
+          fi
+          for module in Systems.AbsenceBridges.Theorems Systems.AbsenceBridges.Sequences Models.Grounding.AbsenceBridges; do
+            grep -Fxq "import Logos.$module" Logos.lean
+          done
+      - name: Reject foreign premises and new records in the absence bridges cut
+        run: |
+          files=(Logos/Systems/AbsenceBridges/*.lean Logos/Models/Grounding/AbsenceBridges.lean Logos/AbsenceBridgesAudit.lean)
+          if grep -nE '^[[:space:]]*(structure|class|axiom)\b|Axioms\b|common_ground|created_is_derived|created_nonempty|aseity_essential|ContingencyWitness|ConstitutedTotality|TotalityRequiresMembers|TotalityConstitution|explainsFact|ExplainedFact|ModalVariationModel|NoBruteModalVariationAt|ModallyUnconditionedFact|GroundedFailurePossible|licensesFailure' "${files[@]}"; then
+            echo 'ABSENCE-BRIDGES: unexpected declaration or premise.'
             exit 1
           fi

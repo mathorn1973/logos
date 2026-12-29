@@ -38,23 +38,28 @@ the form "something is necessary" for free, and so empties the question rather t
 Nothing in the formal layer rules out a brute entity or a brute totality. Each is excluded by one
 principle of sufficient reason, and by nothing weaker that has been found.
 
-What that consistency covers. In the two brute positions no entity is necessary, and in
-`BruteTotality` the totality fact is not necessary either. It does not follow that nothing in
-those models is necessary. `necessary-contingency-1` adds two fact carriers whose content is
-fixed by the frame, `possibleAbsence` (for each entity, that it is possibly absent) and
-`possibleFailure` (for each fact of a carrier, that it possibly fails), and one frame condition,
-`SharedAlternatives`: every world accessible from the actual world accesses every world
-accessible from the actual world. The condition is exactly principle 5 at the actual world for
-arbitrary formulas (`sharedAlternatives_iff_principle5_at_actual`), it is strictly weaker than a
-Euclidean frame (`SharedNotEuclidean`), and it is a hypothesis only.
+What that consistency covers. In the particular models `bruteModel` and `BruteTotality` no
+entity is necessary. Neither brute position entails this. In `Beside` a necessary entity
+coexists with an ungrounded contingent one. In `Witnessed.ContingentAbsolute` the root is
+necessary and the totality fact is contingent and unexplained.
+
+`necessary-contingency-1` defines two new fact carriers. `possibleAbsence` says of each entity
+that it is absent at some accessible world. `possibleFailure` says of each fact of a given
+carrier that it fails at some accessible world. Their truth values follow from accessibility
+and the original existence or fact valuation. `SharedAlternatives` says that each alternative of
+the actual world accesses all of the actual world's alternatives. It may also access other
+worlds. The condition is exactly principle 5 at the actual world for arbitrary world predicates
+(`sharedAlternatives_iff_principle5_at_actual`). It is strictly weaker than a Euclidean frame
+(`SharedNotEuclidean`) and is a hypothesis only.
 
 ```text
 no premise            the possible absence of a thing is a necessary fact, or the thing is
                       possibly necessary (possibleAbsence_necessary_or_possibly_necessary;
                       classical, and little more than excluded middle)
-shared alternatives   whatever is possible is necessarily possible
-                      (possible_necessarily_possible_of_sharedAlternatives), so the contingency
-                      of a thing and the possible failure of a fact are necessary facts
+shared alternatives   whatever is possible at the actual world remains possible at every
+                      alternative (possible_necessarily_possible_of_sharedAlternatives).
+                      If an entity is contingent, it is contingent at every alternative.
+                      If a fact can fail, its possible failure is a necessary fact
                       (contingency_necessary_of_sharedAlternatives,
                       possibleFailure_necessary_of_sharedAlternatives)
 bruteModel            shared alternatives; no entity is necessary; the possible absence of the
@@ -70,13 +75,12 @@ ForkGrounded          A0, A1, A2, A4 and A5 hold without shared alternatives
                       shared alternatives without A4 (sharedAlternatives_does_not_give_A4)
 ```
 
-So under shared alternatives the two brute positions are positions about entities and about the
-totality fact, not about everything. This is a property of the frame condition and says nothing
-about the two models beyond their frames: under it every possibility statement is necessary,
-whatever it is about. A necessary fact of this kind is not a necessary reality in the sense of
-the first position. Section 7 records what happens when one tries to turn it into one. The frame
-condition is a commitment about possibility and is listed in section 6. Whether local sufficient
-explanation can hold without it has not been attempted.
+The frame condition preserves any possibility once established. In `bruteModel` and
+`BruteTotality` the valuations supply a witness to possible absence. The resulting necessary
+fact does not by itself give the necessary ground or explainer of the first position. Section 7
+records the two additional requirements tested. Section 6 lists the frame condition as a
+commitment about possibility. Whether local sufficient explanation can hold without it has
+not been attempted.
 
 Under `W` the necessary-reality position has a further cost. With A1, A2, A4 and A5, some link out
 of necessary grounds fails to necessitate its target; on the totality route the explanation of
@@ -354,16 +358,22 @@ totality-externality-1  separating constitution from explanation made externalit
                         the sufficient-reason commitment strictly stronger under the natural
                         bridge G (bridged_F4_not_EF4); *reading*: the total premise package
                         did not get weaker
-necessary-contingency-1 under shared alternatives a necessary modal fact does not become a
-                        necessary entity for free. Requiring some entity wherever a
-                        possible-absence fact holds is equivalent to "no alternative is empty"
-                        (absenceFactsInhabited_iff_no_empty_alternative); requiring one entity
-                        at every such alternative is equivalent to "some entity is necessary"
-                        (absenceFactsAccompanied_iff_exists_necessary). Each bridge is its own
-                        conclusion. Relay has the first without the second; in Beside the
-                        second holds, the necessary entity grounds nothing and a brute entity
-                        sits beside it (accompanied_does_not_give_A4)
+necessary-contingency-1 With shared alternatives and some possibly absent entity, the weak
+                        bridge AbsenceFactsInhabited is equivalent to "every alternative is
+                        inhabited" (absenceFactsInhabited_iff_no_empty_alternative). Under
+                        the same hypotheses the strong bridge AbsenceFactsAccompanied is
+                        equivalent to "the same entity exists at every alternative"
+                        (absenceFactsAccompanied_iff_exists_necessary). Relay separates the
+                        bridges. In Beside the necessary entity grounds nothing and a brute
+                        entity sits beside it (accompanied_does_not_give_A4).
 ```
+
+With shared alternatives, a nonempty entity domain already suffices for both forward
+implications by classical reasoning (`no_empty_alternative_of_inhabited_of_nonempty`,
+`exists_necessary_of_accompanied_of_nonempty`). Both converses hold without assumptions.
+`Nobody` has an empty domain and a reflexive world. Both bridges hold there and both
+conclusions fail. A domain element need not exist at the actual world. Even the strong
+conclusion gives existence only at the alternatives, which include the actual world under A5.
 
 ## 8. Side lines
 
@@ -401,11 +411,10 @@ Philosophical, and not settled by any theorem here:
 - whether a necessary explanatory source that is itself grounded deserves the name the
   foundation route earns;
 - whether reality can have two or more independent necessary foundations (A3);
-- whether real possibility has shared alternatives, or whether what is possible depends on where
-  one stands, as in `Fork` (section 1);
-- whether a fact that cannot fail requires anything that exists. Under shared alternatives the
-  two premises that say so are equivalent to "no alternative is empty" and to "some entity is
-  necessary" (section 7), so the formal layer can state the requirement only as its conclusion;
+- whether every possibility of the actual world remains open at each of its alternatives,
+  a condition that fails in `Fork` (section 1).
+- whether a fact that cannot fail requires anything that exists. The two requirements tested
+  for possible absence reduce to their respective conclusions under the hypotheses of section 7.
 - whether a necessary source can adequately ground or explain something contingent without
   necessitating it, and whether such a link is itself a brute element. Section 5 shows that,
   under `W`, the necessary-reality position needs such a link: on the foundation route from its

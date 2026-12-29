@@ -5,14 +5,14 @@ universe u v w
 namespace Logos
 namespace Grounding
 
-/-! # Modal facts fixed by the frame
+/-! # Modal facts of possible absence and possible failure
 
 Language of `necessary-contingency-1` (contract section 3).
 
-Two fact carriers whose `holdsAt` is fixed by the frame and carries no free
-data, one frame condition at the actual world, and two predicates that say what
-exists where such a fact holds. All three predicates are hypotheses of that
-cut's theorems only. None is asserted, and none is a field of a record. -/
+The two carriers derive `holdsAt` from accessibility and the given `M.existsAt`
+or `F.holdsAt`. They add no free valuation. One frame condition at the actual
+world and two predicates about existence where a modal fact holds serve as
+hypotheses. None is asserted globally or added to a record. -/
 
 /-- The statement, at a world, that `x` is absent at some world accessible from it. -/
 def PossiblyAbsent (M : Model.{u, v}) (x : M.Entity) : Formula M.frame :=

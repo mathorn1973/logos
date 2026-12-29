@@ -1,6 +1,6 @@
 # PERSISTENT-IMPOSSIBILITY-1 DESIGN CONTRACT
 
-Status: **LOCAL RESEARCH CUT, NOT ON MAIN**. Sections 0 to 6 frozen before Lean.
+Status: **RESEARCH BRANCH, NOT ON MAIN**. Sections 0 to 6 frozen before Lean.
 
 Base: `main` at `c285127b92c78c40a0932685bf8652d5b83e8fa3`. The project rules in PROJECT-RULES.md apply.
 

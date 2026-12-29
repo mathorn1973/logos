@@ -606,3 +606,12 @@ through 11 retain their original wording, including the state of review at promo
 
 The corrections affect documentation and comments only. No assumption, definition, theorem
 signature or proof of this cut has changed.
+
+## 13. Import amendment for absence-bridges-1
+
+The historical leaf rule in section 8 and test T11 in section 9 have one new
+exception. Only `Logos/Systems/AbsenceBridges/Theorems.lean` may additionally import
+`Logos.Ontology.Grounding.ModalFacts`. It reuses the two definitions under a change
+of existence table. The new proof does not import this cut's logic lemma, theorem
+module or models. CI checks the exception by exact file and import text.
+The restrictions on the original modules and their premises remain in force.

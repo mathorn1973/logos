@@ -725,6 +725,22 @@ NO claim that real possibility has shared alternatives
 NO new structure, class or axiom; no import of the cut outside it; static CI guards
 ```
 
+### 16. absence-bridges-1 (PR #45)
+
+Exact validity conditions for the two requirements in #43. Weak validity on a nonempty
+carrier is equivalent to loops on the actual alternatives. Strong validity on every
+nonempty carrier is equivalent to well-foundedness of missing access on the alternatives.
+The fixed-carrier criterion, one-absence reduction, strict implications, countable test,
+failure of extrapolation from finite domains and original-model sequences are in MAP section 7.
+
+An independent machine review of #43 corrected the scope of its two bridge equivalences
+and their reading. The sole new import of ModalFacts is recorded in its contract, §13.
+No prior theorem or assumption was changed. No model predicate here supplies an
+explanation or identifies a necessary fact with an entity. The machine review, boundary
+checks and limits of the result are in the new contract, §8.
+
+Contract: `contracts/grounding/ABSENCE-BRIDGES-CONTRACT.md`.
+
 ## Semantic self-reference side line
 
 ### internal-truth-1 (PR #27, closure #29)
@@ -1074,6 +1090,13 @@ where `S` is explanatory scope coverage and `I` is explanatory irreflexivity. Fr
 Dedicated comparison, scope, type-boundary, and static CI audits pin these boundaries.
 
 ## Promotion notes
+
+`#45 absence-bridges-1` merged on 2026-12-29 at `d53c56d47bf78381da21a0e2eccca52939aad17a`.
+Both Lean runs on the exact head `f00ed4aea1cb4a295875ebead41bb61a283aec58` passed
+([push](https://github.com/mathorn1973/logos/actions/runs/52432684768),
+[pull request](https://github.com/mathorn1973/logos/actions/runs/52432705720)).
+The contract was committed before the Lean sources. The additional original-model
+test in section 7 was recorded before its proof.
 
 Newest first. The first seven notes were written when their pull requests were merged; the rest
 are from the "Open stack" section of `STATUS.md` as it stood at `c94d6cb`.

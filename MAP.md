@@ -375,6 +375,48 @@ implications by classical reasoning (`no_empty_alternative_of_inhabited_of_nonem
 conclusions fail. A domain element need not exist at the actual world. Even the strong
 conclusion gives existence only at the alternatives, which include the actual world under A5.
 
+### Exact conditions for the two absence requirements
+
+`absence-bridges-1` fixes the actual world o, its alternatives A and a domain X.
+The question is when a requirement gives its conclusion **for every existence table**
+on that frame. A particular table may satisfy both even when the frame fails the test.
+
+| Test | Exact condition |
+| --- | --- |
+| Weak, X nonempty | Each alternative sees itself (`weak_iff_loops`). |
+| Strong, X fixed | In every family of alternatives indexed by X, some member is seen by all members (`strong_iff`). |
+| Strong, all nonempty X | Every nonempty subset of A contains a member seen by every member of that subset (`all_strong_iff`). |
+
+Members may repeat. With empty X, strong validity fails and weak validity holds exactly
+when A is empty. The subset test lies strictly between shared alternatives and the
+loop test. `Chain` and `Fork` separate the two implications. There is no new premise
+of either route to sufficient reason here.
+
+**Proof idea.** Suppose each x has a companion b and no candidate is necessary.
+Choose one accessible world f(x) lacking each x. The world f(b) cannot see f(x).
+If it did, the requirement on b would put b at f(b). This gives a missing arrow
+for each x. Conversely, from a family without a common target let x be absent
+only at f(x). For each x a missed arrow provides its companion.
+
+**How much can be forgotten.** Selecting one absence per candidate preserves every
+old companion (`keep_companion_at`). It can add companions. In `Ascending.original`
+x is absent at x and x+2. After keeping only the first absence, world 1 has exactly
+the same occupants but loses the possible absence of 0. Candidate 1 now accompanies 0.
+This preserves the counterexample and changes a modal answer.
+
+**How much must be tested.** Within A put D(b,a) exactly when b cannot see a. The subset test
+is equivalent to well-foundedness of D, hence to exclusion of a sequence in which each
+next world cannot see the preceding one. Repetitions count. Testing all tables on Nat
+suffices (`all_strong_iff_nat`, classical). All finite sizes together do not. On Nat
+with access given by the usual order, every nonempty finite family has a maximum.
+Let x be absent only at x. Its companion x+1 exists wherever x can be absent.
+No candidate is necessary (`Ascending`).
+
+Inside one unchanged model the strong requirement and the lack of any necessary
+candidate hold together exactly when such a sequence of absences and successive
+companions can start at **each** candidate (`countermodel_iff_sequences`).
+This says nothing about grounding, time or explanation.
+
 ## 8. Side lines
 
 **Goedel-Scott line** (`contracts/goedel-scott/`). `scott-collapse-1` states Scott's axioms over

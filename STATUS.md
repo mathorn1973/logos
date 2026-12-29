@@ -3,7 +3,7 @@
 ```text
 PROGRAM     LOGOS
 STATE       FORMAL LABORATORY
-MAIN        19 accepted cuts: 15 on the grounding line, 1 on the Goedel-Scott line,
+MAIN        20 accepted cuts: 16 on the grounding line, 1 on the Goedel-Scott line,
             3 on the semantic self-reference side line
 OPEN        none
 FOCUS       none open; the grounding line's residue is philosophical, apart from two
@@ -48,6 +48,7 @@ grounding line
   totality-constitution-1        #33   TOTALITY-CONSTITUTION-CONTRACT.md        TotalityConstitutionAudit
   necessitation-1                #39   NECESSITATION-CONTRACT.md                NecessitationAudit
   necessary-contingency-1        #43   NECESSARY-CONTINGENCY-CONTRACT.md        NecessaryContingencyAudit
+  absence-bridges-1              #45   ABSENCE-BRIDGES-CONTRACT.md            AbsenceBridgesAudit
 
 Goedel-Scott line
   scott-collapse-1               #36   SCOTT-COLLAPSE-CONTRACT.md               ScottCollapseAudit
@@ -107,7 +108,8 @@ This leaves open whether each failure is licensed. No theorem connects the two c
 
 #### Shared alternatives
 
-Commitment, confined to `necessary-contingency-1`. No result outside that cut depends on it.
+Commitment of `necessary-contingency-1`. In `absence-bridges-1` it is used in a comparison
+with a weaker frame condition. The two exact validity tests do not require it.
 
 `SharedAlternatives` says that each alternative of the actual world accesses all the actual
 world's alternatives. An alternative may also access other worlds. The condition is equivalent
@@ -120,6 +122,15 @@ If a fact can fail, its possible failure is a necessary fact. The two accepted b
 illustrate how a necessary fact can coexist with the absence of any necessary entity. The
 frame condition and the foundation package are independent in both directions. Against local
 sufficient explanation only one direction is recorded.
+
+#### Conditions for the two absence requirements
+
+`absence-bridges-1` classifies when these two requirements reduce to their conclusions
+for every existence table. On nonempty domains the weak test requires each alternative
+to see itself. The strong test across all nonempty domains requires a common target
+inside each nonempty group of alternatives. Neither the requirements nor the tests
+are adopted as assumptions about reality. Whether to accept either requirement
+remains open. See MAP section 7 for the fixed-domain and countable cases.
 
 #### The constitution law for the totality fact
 
@@ -274,10 +285,15 @@ the Goedel-Scott line imports only the logic layer; its seam is    scott-collaps
 the necessitation cut declares no record, nothing outside it       necessitation-1
   imports it, and it names no identifier of the constitution
   law, of W (ContingencyWitness), of A3 or of A6-A8
-the necessary contingency cut declares no record, nothing          necessary-contingency-1
-  outside it imports it, and it names no identifier of the
+the necessary contingency cut declares no record, and its        necessary-contingency-1
+  only new outside import is ModalFacts in the absence bridges   amended by absence-bridges-1
+  theorem module. Its original modules name no identifier of the
   constitution law, of W (ContingencyWitness), of an explanation
   relation, of a licensing condition, of A3 or of A6-A8
+the absence bridges cut imports only ModalFacts and its own      absence-bridges-1
+  theorem module in the library. Its audit imports Logos.
+  Guards check umbrella imports, outside consumers, new records
+  and forbidden premises
 ```
 
 ## Open stack

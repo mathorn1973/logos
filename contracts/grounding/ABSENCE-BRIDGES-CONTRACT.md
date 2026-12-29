@@ -1,6 +1,6 @@
 # ABSENCE-BRIDGES-1 DESIGN CONTRACT
 
-Status: **IN REVIEW**. Sections 0 to 6 are frozen before the Lean implementation.
+Status: **ACCEPTED CUT CONTRACT - ON MAIN**. Sections 0 to 6 are frozen before the Lean implementation.
 
 Base: `main` at `a9a27e80c159c7c344e9df0661d1d35d1526b29e` (2026-12-29).
 Project governance is in `PROJECT-RULES.md`.

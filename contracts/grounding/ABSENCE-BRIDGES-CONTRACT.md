@@ -131,3 +131,67 @@ No new frame hypotheses. This addition was proposed after the initial frame proo
 
 The only permitted change to the historical import boundary of #43 is the one
 specified in section 5. Append it explicitly to the old contract.
+
+## 8. Outcome and review
+
+The Lean sources at `8b1e517fa25fc75f3902372ae4b6481550f09794` satisfy sections 2, 3
+and 7. These are statements of conditional consequence. No frame test has been
+adopted as a premise about reality.
+
+### Exact conclusions
+
+* `weak_iff` and `weak_iff_loops` handle both empty cases. An empty carrier
+  makes strong validity false on every frame. The empty family has no member.
+* `strong_iff` asks for a target in each family indexed by the given carrier.
+  In a model without a necessary candidate, select one accessible absence per
+  candidate. If x indexes a target, its companion b must be present at the very
+  world selected for b's absence. Conversely, if a family lacks a target, let
+  each candidate be absent only where the family puts it. A companion for x
+  is then exactly a b whose selected world cannot see the one selected for x
+  (`reduced_companion_iff`).
+* `all_strong_iff`, `subset_iff_wellFounded`, `subset_iff_no_sequence` and
+  `all_strong_iff_nat` give the unrestricted test. Only the complement of
+  accessibility **restricted to the alternatives** is tested for well-foundedness.
+  This does not use well-founded entity grounding. If A is nonempty it has a
+  target itself, but every smaller nonempty group must also have a target
+  among its own members.
+* `Ascending.finite_strong_valid` holds for every n on `Fin (n+1)`.
+  `Ascending.not_strong_valid` refutes the inference to Nat. The countable
+  test quantifies over every existence table on Nat. It is not a finite procedure.
+* `countermodel_iff_sequences` states the result inside the original model.
+  Each next candidate accompanies the preceding one. Its selected world misses
+  the preceding world. The steps need not be forward accessibility edges.
+  Repetitions are allowed. The converse takes one step **for each start**.
+  On the empty domain the right side is vacuous and the two left conjuncts hold.
+
+### What the reduction forgets
+
+The question of validity survives a reduction of counterexamples. Full modal
+information does not. In `Ascending.original`, x is absent at x and x+2.
+In `Ascending.M` it is absent just at x. World 1 has the same occupants in both.
+Originally it sees world 2 where candidate 0 is missing. In the reduced table it
+cannot see any absence of 0. Thus 1 can now accompany 0, though it could not do
+so before (`same_at_one`, `lost_possibility`, `gained_companion`).
+Neither reduction nor the sequence argument licenses an identification between
+accessibility and an explanation.
+
+### Review and verification
+
+A separate AI reviewer who wrote none of this cut's Lean read its three modules
+against the contract. No human review is recorded. The review led to three
+refinements. The proof of preservation now has a local version requiring only
+the two selected absences (`keep_companion_at`). A model shows the inclusion
+can be strict. The converse of section 7 is stated for every start. These additions
+followed review and were checked in Lean. No original target was dropped.
+The retrospective review of #43 is in section 12 of its contract. Section 13
+records the exact import exception.
+
+On a clean worktree on aarch64 Linux with Lean 4.30.0 and no packages, the build
+completed 83 jobs. All 44 shell steps of the workflow passed locally. The 18
+existing build warnings were unchanged. The gate checked 3370 declarations.
+The audit checks 13 signatures and prints all 68 new library theorems.
+38 have no axioms, 2 use only `propext`, 6 use it and `Quot.sound`, and 22
+use those two and `Classical.choice`. In particular selecting witnesses and
+the countable reduction are classical. Keeping a supplied companion, given
+selected absences, is axiom-free. The scope checks rejected all 15 seeded
+violations in a disposable copy. These checks do not report a hosted CI result.

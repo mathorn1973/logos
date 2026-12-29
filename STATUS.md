@@ -95,25 +95,31 @@ The countermodel shows exactly what answering yes permits: a wholly contingent r
 
 #### No brute modality
 
-`grounded-modality-1` states it precisely: every accessible failure of a fact has an actual condition licensing it. It is a premise of a new axis, not a new route to the conclusion, and on its own it does not close the fork.
+`grounded-modality-1` states `NoBruteModalVariationAt V p` for a chosen fact `p`. For each
+accessible world in which `p` fails, some condition available at the actual world licenses
+that failure. The condition may vary with the world. It need not be an entity, explain
+`p` or be available where `p` fails. `ConditionedBrute` satisfies the premise at the totality
+fact while the fact remains contingent and unexplained.
 
-`necessary-contingency-1` stands beside it and uses no conditions. Under shared alternatives the
-possible failure of a fact is itself a necessary fact, whether or not it is licensed. No theorem
-connects the two cuts.
+`necessary-contingency-1` uses no licensing conditions. If `p` fails in some alternative
+of the actual world, shared alternatives make its failure possible at every alternative.
+This leaves open whether each failure is licensed. No theorem connects the two cuts.
 
 #### Shared alternatives
 
 Commitment, confined to `necessary-contingency-1`. No result outside that cut depends on it.
 
-`SharedAlternatives`: every world accessible from the actual world accesses every world
-accessible from the actual world. It is exactly principle 5 at the actual world, and strictly
-weaker than a Euclidean frame. It is a claim about what "possibly" means, and it fails when what
-is possible depends on where one stands (`Fork`). Under it the contingency of a thing and the
-possible failure of a fact are necessary facts, in `bruteModel` and under `BruteTotality` too.
-It is independent of the foundation package in both directions; against local sufficient
-explanation only one direction is recorded. It is not a route to a necessary reality. A
-necessary fact of this kind is fixed by the frame, and the two premises that would put an entity
-where it holds are each equivalent to their own conclusion.
+`SharedAlternatives` says that each alternative of the actual world accesses all the actual
+world's alternatives. An alternative may also access other worlds. The condition is equivalent
+to principle 5 at the actual world for arbitrary world predicates, including predicates that
+name a world. It is strictly weaker than a Euclidean frame. In `Fork` one alternative loses a
+possibility of the actual world.
+
+Under this condition, if an entity is contingent, it stays contingent at every alternative.
+If a fact can fail, its possible failure is a necessary fact. The two accepted brute models
+illustrate how a necessary fact can coexist with the absence of any necessary entity. The
+frame condition and the foundation package are independent in both directions. Against local
+sufficient explanation only one direction is recorded.
 
 #### The constitution law for the totality fact
 
@@ -188,12 +194,13 @@ question open.
 
 *Philosophical question, not a premise. Opened by `necessary-contingency-1`.*
 
-Under shared alternatives, that a thing might not have existed is a necessary fact. In
-`bruteModel` it holds at a world where nothing exists. Requiring some entity wherever such a
-fact holds is exactly requiring that no alternative be empty. Requiring the same entity at every
-such alternative is exactly requiring a necessary entity, and that entity may still ground
-nothing (`Beside`). So the formal layer can state the requirement only as its own conclusion.
-Whether truths about what is possible need something that exists is left open.
+In `bruteModel` the fact that the brute entity might have been absent holds even at an empty
+world. Under shared alternatives with a nonempty entity domain, `AbsenceFactsInhabited` is
+equivalent to every alternative being inhabited. `AbsenceFactsAccompanied` asks, for each
+entity, for a witness present at every alternative where that entity might be absent. Under
+the same hypotheses this is equivalent to the existence of an entity present at every
+alternative. That entity may ground nothing (`Beside`). These two tests leave open whether
+truths about what is possible require anything that exists.
 
 #### Whether the middle disjunct deserves the name
 

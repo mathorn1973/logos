@@ -445,7 +445,7 @@ theorem accompanied_does_not_give_A4 :
 /-! ### SharedNotEuclidean: the frame condition is strictly weaker than Euclideanness
 
 `actual` and `other` see themselves and each other. `outside` sees `actual` and
-itself, and nothing sees it. One entity, at `actual` only. -/
+itself. Only `outside` sees `outside`. One entity, at `actual` only. -/
 
 namespace SharedNotEuclidean
 

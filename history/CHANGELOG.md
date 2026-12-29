@@ -741,6 +741,19 @@ checks and limits of the result are in the new contract, §8.
 
 Contract: `contracts/grounding/ABSENCE-BRIDGES-CONTRACT.md`.
 
+### 17. persistent-impossibility-1 (PR #47)
+
+The cut distinguishes persistence of a fixed prohibition, a shared name
+when each alternative has some prohibition, and recovery from two steps
+to one. The exact conditions are inclusion at each alternative, coverage
+of each indexed list by a possibly different alternative, and coverage
+of the original observations by the union. `Split`, `Refined`, `OneStep`, the two orders
+and the size family separate these tests. `Separate` exhibits necessary
+exclusion with two contingent candidates. Section 7 of the contract fixes
+the one-step minimality test. Section 8 gives the logical cost of inferring
+positive necessity from impossible failure. No premise about real possibility
+has been added.
+
 ## Semantic self-reference side line
 
 ### internal-truth-1 (PR #27, closure #29)
@@ -1090,6 +1103,14 @@ where `S` is explanatory scope coverage and `I` is explanatory irreflexivity. Fr
 Dedicated comparison, scope, type-boundary, and static CI audits pin these boundaries.
 
 ## Promotion notes
+
+`#47 persistent-impossibility-1` merged on 2026-12-29 at `cd5fcfd8c949581973a826abc7aa1de18a5d4dc2`.
+The [push](https://github.com/mathorn1973/logos/actions/runs/52439424253)
+and [pull request](https://github.com/mathorn1973/logos/actions/runs/52439878142)
+runs passed on `beb05fc6b176fa2ce75500f213c1d43bee28b9e4`.
+A further independent AI source review covered section 8, the order models,
+the one-step boundary and imports. It found no blocking issue. No human review
+is recorded.
 
 `#45 absence-bridges-1` merged on 2026-12-29 at `d53c56d47bf78381da21a0e2eccca52939aad17a`.
 Both Lean runs on the exact head `f00ed4aea1cb4a295875ebead41bb61a283aec58` passed

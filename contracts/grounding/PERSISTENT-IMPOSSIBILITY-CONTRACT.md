@@ -1,6 +1,6 @@
 # PERSISTENT-IMPOSSIBILITY-1 DESIGN CONTRACT
 
-Status: **RESEARCH BRANCH, NOT ON MAIN**. Sections 0 to 6 frozen before Lean.
+Status: **ACCEPTED CUT CONTRACT - ON MAIN**. Sections 0 to 6 frozen before Lean.
 
 Base: `main` at `c285127b92c78c40a0932685bf8652d5b83e8fa3`. The project rules in PROJECT-RULES.md apply.
 
@@ -211,4 +211,14 @@ and Quot.sound. The observer sufficiency proof, the self-access argument and
 the exclusive relation in Separate use no axioms. The general coverage test
 uses classical reasoning and selection of witnesses. Both new guards passed
 on the clean tree and rejected all 14 seeded violations. These are local
-results. This research cut has not been submitted for promotion.
+results. At the time of these checks the cut had not been submitted.
+
+## 10. Promotion
+
+[PR #47](https://github.com/mathorn1973/logos/pull/47) merged at
+`cd5fcfd8c949581973a826abc7aa1de18a5d4dc2` on 2026-12-29. The prospective
+wording in sections 0 to 8, including the hold in section 6, records the
+pre-implementation plan. The accepted scope is given in section 9.
+A further independent AI source review of the submitted head covered
+section 8, both orders and the import boundary. It found no blocking issue.
+The run links are in history/CHANGELOG.md. No human review is recorded.

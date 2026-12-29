@@ -26,7 +26,9 @@ Every statement below is relative to the definitions and premises stated in this
    every alternative. The exact tests for these two reductions are weaker than shared
    alternatives. For the strong one to work on all nonempty domains and all existence tables,
    every nonempty group of alternatives must contain a world accessible from every member
-   of that group (`absence-bridges-1`, MAP section 7).
+   of that group (`absence-bridges-1`, MAP section 7). Even the rule that exactly one of
+   two candidates exists can hold at every alternative while each candidate can be absent.
+   In `Separate` the two coexist only outside the alternatives (`persistent-impossibility-1`).
 
 2. **What forces it is a principle of sufficient reason, in one of two forms, and neither form
    implies the other** (`a4-fact-independence-1`, under a shared hypothesis schema).
@@ -74,7 +76,8 @@ frame where necessity is degenerate; see `MAP.md` section 2). Nothing shows that
 intelligent or good, that it has a will, or that it has any traditional divine attribute.
 Nothing shows that a brute fact or a brute modality is a contradiction, or that a link which
 does not necessitate is coherent or explains anything. Nothing shows that real possibility has
-shared alternatives, or that a fact which cannot fail is anything that exists. "Absolute" is a
+shared alternatives, that what is impossible stays impossible at every alternative, or
+that a fact which cannot fail is anything that exists. "Absolute" is a
 structural term here, not a theological one.
 
 ## Where to read

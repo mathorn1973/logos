@@ -417,6 +417,43 @@ candidate hold together exactly when such a sequence of absences and successive
 companions can start at **each** candidate (`countermodel_iff_sequences`).
 This says nothing about grounding, time or explanation.
 
+### What survives a change of alternatives
+
+In `persistent-impossibility-1`, fix an observation of each world. Write C(a)
+for the observations of the direct successors of a. A question P picks out
+observations. It is impossible at a if no member of C(a) satisfies P.
+
+* **Keep the question fixed.** Every impossibility at o persists at every
+  alternative a exactly when C(a) is contained in C(o) for each such a
+  (`persists_iff`). A new observation would refute this by a singleton test.
+  For identity observation the condition is transitivity at o, the reverse
+  inclusion to shared alternatives. Persistence at every world carries each
+  prohibition along every finite path.
+* **Forget which question.** Suppose each alternative has some impossible
+  question from a family indexed by Q. When does one name work everywhere,
+  for every such family? Exactly when every Q-indexed list drawn from the
+  union of the C(a) is seen together at some alternative (`uniform_iff_covers`).
+  For all nonempty index types together, either there are no alternatives
+  or one of them sees the whole union. Self-access at o and persistence
+  suffice by taking the name given at o. `Split` has persistence alone and
+  fails the test. `Refined` passes the test and fails identity persistence.
+  `Order.Up` and `Order.Down` separate a common observer from a common target
+  inside each group in both directions. `Size` passes a chosen inhabited J
+  and fails the test indexed by functions from J to Bool.
+* **Count the steps.** A common prohibition concerns two steps out. Recovery
+  of a prohibition at o for all P requires exactly that the union cover C(o)
+  (`recover_iff`). Even a serial transitive frame can miss this (`OneStep`).
+  Impossibility of failure gives necessity of double negation. With a successor,
+  positive recovery for all predicates is equivalent to double-negation
+  elimination (`positive_recovery_iff_dne`).
+* **Count the distinctions.** The current observation paired with C(a) makes
+  precisely the distinctions needed for that observation and all one-step
+  impossibility answers (`least_view`). Two places of the same color in
+  `Refined` disagree about a next color. No claim about longer histories
+  follows. In `Separate` exactly one of two candidates exists at each
+  alternative. Each can be absent. Their joint presence is outside the
+  accessible worlds. The necessary proposition supplies no necessary entity.
+
 ## 8. Side lines
 
 **Goedel-Scott line** (`contracts/goedel-scott/`). `scott-collapse-1` states Scott's axioms over
@@ -455,6 +492,9 @@ Philosophical, and not settled by any theorem here:
 - whether reality can have two or more independent necessary foundations (A3);
 - whether every possibility of the actual world remains open at each of its alternatives,
   a condition that fails in `Fork` (section 1).
+- which observations matter for real possibility and whether moving to an alternative
+  can introduce a previously impossible observation (section 7).
+
 - whether a fact that cannot fail requires anything that exists. The two requirements tested
   for possible absence reduce to their respective conclusions under the hypotheses of section 7.
 - whether a necessary source can adequately ground or explain something contingent without

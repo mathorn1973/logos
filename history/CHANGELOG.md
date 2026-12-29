@@ -746,8 +746,8 @@ Contract: `contracts/grounding/ABSENCE-BRIDGES-CONTRACT.md`.
 The cut distinguishes persistence of a fixed prohibition, a shared name
 when each alternative has some prohibition, and recovery from two steps
 to one. The exact conditions are inclusion at each alternative, coverage
-by an observer for the chosen index type, and coverage of the original
-observations by the union. `Split`, `Refined`, `OneStep`, the two orders
+of each indexed list by a possibly different alternative, and coverage
+of the original observations by the union. `Split`, `Refined`, `OneStep`, the two orders
 and the size family separate these tests. `Separate` exhibits necessary
 exclusion with two contingent candidates. Section 7 of the contract fixes
 the one-step minimality test. Section 8 gives the logical cost of inferring

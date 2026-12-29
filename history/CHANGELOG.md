@@ -631,6 +631,100 @@ NO claim that a non-necessitating link is coherent, adequate or itself brute
 NO new structure, class or axiom; no import of the cut outside it; static CI guards
 ```
 
+### 15. necessary-contingency-1 (PR #43, closure #44)
+
+`necessary-contingency-1` - the modal status of contingency itself. Under shared alternatives,
+the frame condition of principle 5 at the actual world, the contingency of a thing and the
+possible failure of a fact are necessary facts, in the two accepted brute models too. Such a
+fact is not a necessary entity, and the two premises that would put an entity where it holds are
+each equivalent to their own conclusion.
+
+Contract: `contracts/grounding/NECESSARY-CONTINGENCY-CONTRACT.md`.
+
+Two fact carriers fixed by the frame, and three premises as hypotheses only:
+
+```text
+possibleAbsence M            for each entity, the fact that it is absent at some accessible world
+possibleFailure F            for each fact of F, the fact that it fails at some accessible world
+SharedAlternatives M         every world accessible from the actual world accesses every world
+                             accessible from the actual world
+AbsenceFactsInhabited M      at every accessible world where some entity is possibly absent,
+                             some entity exists
+AbsenceFactsAccompanied M    for each entity, one entity exists at every accessible world where
+                             the first is possibly absent
+```
+
+No premise:
+
+```text
+box_diamond_not_or_diamond_box                     classical; logic layer, any frame
+possibleAbsence_necessary_or_possibly_necessary    classical
+    NecessaryFact (possibleAbsence M) x, or x is possibly necessary
+```
+
+Under shared alternatives, with no record, no explanation relation and no licensing condition:
+
+```text
+possible_necessarily_possible_of_sharedAlternatives    axiom-free
+    diamond phi at the actual world  ->  box (diamond phi) at the actual world
+possibleAbsence_necessary_of_sharedAlternatives        axiom-free
+contingency_necessary_of_sharedAlternatives            axiom-free
+possibleFailure_necessary_of_sharedAlternatives        axiom-free
+exists_necessary_possibleAbsence_of_nonNecessary       classical; the body of W written out
+necessary_entity_or_necessary_possibleAbsence          classical; the field of A0 written out
+sharedAlternatives_iff_principle5_at_actual            axiom-free; the condition is exactly
+                                                       principle 5 at the actual world
+```
+
+The bridges:
+
+```text
+absenceFactsInhabited_iff_no_empty_alternative      axiom-free
+    shared alternatives, some possibly absent entity  ->
+      (AbsenceFactsInhabited M  <->  no accessible world is empty)
+absenceFactsAccompanied_iff_exists_necessary        axiom-free
+    shared alternatives, some possibly absent entity  ->
+      (AbsenceFactsAccompanied M  <->  exists a, Necessary M a)
+the converse directions need no premise; the forward directions need only that an entity
+exists (classical)
+```
+
+On the accepted models, imported and unchanged: in `bruteModel` no entity is necessary and the
+possible absence of the brute entity is a necessary fact; in `IM`, `IFM` and `IR`, on which
+`BruteTotality` is built, no actual entity is necessary, the totality fact is not necessary, and
+its possible failure is a necessary fact.
+
+Independence. `Fork` (5.2 needs shared alternatives), `ForkGrounded` (the foundation package
+does not give it), `bruteModel` (it gives neither A4 nor the weak bridge), `BruteTotality` (it
+holds while local sufficient explanation fails; a statement about that model),
+`SharedNotEuclidean` (it is strictly weaker than Euclideanness), `Relay` (the weak bridge
+without the strong one), `Beside` (the strong bridge without A4, with a necessary entity that
+grounds nothing), `DeadEnd` and `Nobody` (the forward directions of the bridge equivalences need
+shared alternatives and an entity). A model with local sufficient explanation and without
+shared alternatives was not attempted.
+
+Section 10 of the contract says that no independent review was done. The author of the
+implementation reviewed it before any Lean was pushed, and nine findings are recorded. The first
+weakens the closure wording proposed in section 11, which read as a claim about every bridge
+premise; `README.md` names the two premises of the cut. The second and fourth added the
+correspondence with principle 5 and three models. The third: an existing entity suffices where
+section 5.5 asks for a possibly absent one. The fifth: under shared alternatives every
+possibility statement is necessary, so the statements about the accepted models say nothing
+beyond their frames.
+
+Negative boundary:
+
+```text
+NO A0-A5 record as a premise of a positive result; NO A3 or A6-A8 anywhere in the cut
+NO constitution law and NO ContingencyWitness; W appears only written out
+NO explainsFact, NO ModalVariationModel and NO licensing condition
+NO fact grounding in the new carriers; NO primitive of bearing or making true
+NO global assertion of shared alternatives or of either bridge
+NO claim that a necessary fact is a necessary reality, or that either bridge is a route
+NO claim that real possibility has shared alternatives
+NO new structure, class or axiom; no import of the cut outside it; static CI guards
+```
+
 ## Semantic self-reference side line
 
 ### internal-truth-1 (PR #27, closure #29)
@@ -981,8 +1075,30 @@ Dedicated comparison, scope, type-boundary, and static CI audits pin these bound
 
 ## Promotion notes
 
-Newest first. The first five notes were written when their pull requests were merged; the rest
+Newest first. The first seven notes were written when their pull requests were merged; the rest
 are from the "Open stack" section of `STATUS.md` as it stood at `c94d6cb`.
+
+`#44` was the closure for `necessary-contingency-1`. Two of its sentences go beyond the plan in
+section 11 of the contract. Answer 1 of `README.md` names the two bridge premises of the cut,
+where the proposed sentence read as a claim about every such premise (finding 1 of section 10).
+"What is not claimed" gains one sentence: nothing shows that real possibility has shared
+alternatives, or that a fact which cannot fail is anything that exists.
+
+`#43 necessary-contingency-1` was promoted on 2026-12-29 with its three commits unchanged:
+contract first, with its own green run before any Lean for the cut was pushed; Lean second;
+outcome addendum third. Section 0 of the contract records that a scratch file outside the
+repository had checked most targets before the contract was written, and names the statements
+that were predictions. No independent review was done. The author of the implementation reviewed
+it before the Lean was pushed; section 10 records nine findings, and five theorems and three
+models were added in response. The owner asked for the cut to be taken through merge in the same
+session, after being pointed to the proposed closure wording. Before promotion, on the exact
+trees of the three commits, each built from scratch, the build ran 76, 80 and 80 jobs, all run
+steps of the workflow passed (37, 41 and 41), and each of the three new guards failed on seeded
+violations, ten in all, and passed on the clean tree. One guard failure was caught locally
+before the push: a docstring line that began with the word "axiom" tripped the textual axiom
+guard, and the comment was reworded. The axiom gate checked 3282 declarations. The required
+`build` check was green on the push run and on the pull request run of the exact head that was
+merged.
 
 `#42` made the documents more precise after an independent audit of `main` at `5f3a569`.
 - The note on `#41` below and the documents overstated the gate's reach. It walks the library,

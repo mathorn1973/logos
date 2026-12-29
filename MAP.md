@@ -38,6 +38,46 @@ the form "something is necessary" for free, and so empties the question rather t
 Nothing in the formal layer rules out a brute entity or a brute totality. Each is excluded by one
 principle of sufficient reason, and by nothing weaker that has been found.
 
+What that consistency covers. In the two brute positions no entity is necessary, and in
+`BruteTotality` the totality fact is not necessary either. It does not follow that nothing in
+those models is necessary. `necessary-contingency-1` adds two fact carriers whose content is
+fixed by the frame, `possibleAbsence` (for each entity, that it is possibly absent) and
+`possibleFailure` (for each fact of a carrier, that it possibly fails), and one frame condition,
+`SharedAlternatives`: every world accessible from the actual world accesses every world
+accessible from the actual world. The condition is exactly principle 5 at the actual world for
+arbitrary formulas (`sharedAlternatives_iff_principle5_at_actual`), it is strictly weaker than a
+Euclidean frame (`SharedNotEuclidean`), and it is a hypothesis only.
+
+```text
+no premise            the possible absence of a thing is a necessary fact, or the thing is
+                      possibly necessary (possibleAbsence_necessary_or_possibly_necessary;
+                      classical, and little more than excluded middle)
+shared alternatives   whatever is possible is necessarily possible
+                      (possible_necessarily_possible_of_sharedAlternatives), so the contingency
+                      of a thing and the possible failure of a fact are necessary facts
+                      (contingency_necessary_of_sharedAlternatives,
+                      possibleFailure_necessary_of_sharedAlternatives)
+bruteModel            shared alternatives; no entity is necessary; the possible absence of the
+                      brute entity is a necessary fact
+                      (AcceptedBrute.possibleAbsence_necessary)
+BruteTotality         shared alternatives; no actual entity is necessary and the totality fact
+                      is not; the possible failure of the totality fact is a necessary fact
+                      (AcceptedBruteTotality.possibleFailure_totality_necessary)
+Fork                  no shared alternatives; a thing is contingent and its contingency is not
+                      necessary (sharedAlternatives_needed)
+ForkGrounded          A0, A1, A2, A4 and A5 hold without shared alternatives
+                      (foundation_package_does_not_give_sharedAlternatives); bruteModel has
+                      shared alternatives without A4 (sharedAlternatives_does_not_give_A4)
+```
+
+So under shared alternatives the two brute positions are positions about entities and about the
+totality fact, not about everything. This is a property of the frame condition and says nothing
+about the two models beyond their frames: under it every possibility statement is necessary,
+whatever it is about. A necessary fact of this kind is not a necessary reality in the sense of
+the first position. Section 7 records what happens when one tries to turn it into one. The frame
+condition is a commitment about possibility and is listed in section 6. Whether local sufficient
+explanation can hold without it has not been attempted.
+
 Under `W` the necessary-reality position has a further cost. With A1, A2, A4 and A5, some link out
 of necessary grounds fails to necessitate its target; on the totality route the explanation of
 the totality fact fails to necessitate it, provided the constitution law holds. Section 5 has the
@@ -269,6 +309,10 @@ constitution law               commitment, confined    reduction of the fork    
                                to one cut                                       what the fact is)
 no brute modality              commitment of a side    grounded-modality-1      (does not close
                                axis                                             the fork)
+shared alternatives            commitment of a side    necessary-contingency-1  contingency that is
+                               axis                                             itself contingent
+                                                                                (does not close
+                                                                                the fork)
 full comprehension             commitment, confined    Scott placement          (none)
                                to one cut
 ```
@@ -310,6 +354,15 @@ totality-externality-1  separating constitution from explanation made externalit
                         the sufficient-reason commitment strictly stronger under the natural
                         bridge G (bridged_F4_not_EF4); *reading*: the total premise package
                         did not get weaker
+necessary-contingency-1 under shared alternatives a necessary modal fact does not become a
+                        necessary entity for free. Requiring some entity wherever a
+                        possible-absence fact holds is equivalent to "no alternative is empty"
+                        (absenceFactsInhabited_iff_no_empty_alternative); requiring one entity
+                        at every such alternative is equivalent to "some entity is necessary"
+                        (absenceFactsAccompanied_iff_exists_necessary). Each bridge is its own
+                        conclusion. Relay has the first without the second; in Beside the
+                        second holds, the necessary entity grounds nothing and a brute entity
+                        sits beside it (accompanied_does_not_give_A4)
 ```
 
 ## 8. Side lines
@@ -348,6 +401,11 @@ Philosophical, and not settled by any theorem here:
 - whether a necessary explanatory source that is itself grounded deserves the name the
   foundation route earns;
 - whether reality can have two or more independent necessary foundations (A3);
+- whether real possibility has shared alternatives, or whether what is possible depends on where
+  one stands, as in `Fork` (section 1);
+- whether a fact that cannot fail requires anything that exists. Under shared alternatives the
+  two premises that say so are equivalent to "no alternative is empty" and to "some entity is
+  necessary" (section 7), so the formal layer can state the requirement only as its conclusion;
 - whether a necessary source can adequately ground or explain something contingent without
   necessitating it, and whether such a link is itself a brute element. Section 5 shows that,
   under `W`, the necessary-reality position needs such a link: on the foundation route from its
@@ -357,6 +415,9 @@ Formal, and not yet attempted:
 
 - the composition of section 5 with the constitution law as a Lean theorem, which needs the
   confinement of that law in `totality-constitution-1` to be amended by a reviewed change;
+- a model with local sufficient explanation and without shared alternatives
+  (`NECESSARY-CONTINGENCY-CONTRACT.md` section 5.4); the independence of that frame condition
+  from the totality-side principle is recorded in one direction only;
 - on the semantic side line: whether maximality needs choice at arbitrary size
   (`SELF-CLOSURE-CONTRACT.md` section 9). `TRUTH-FACT-SEAM-CONTRACT.md` section 10 records that
   the truth predicate stays free off the image of the coding map; that is a finding, not an open

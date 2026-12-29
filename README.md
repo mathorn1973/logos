@@ -13,10 +13,15 @@ with the human reader, and the repository is built to keep it visible.
 
 Every statement below is relative to the definitions and premises stated in this repository.
 
-1. **Logic alone does not force a necessary reality.** Pure contingency is consistent. There are
+1. **Logic alone does not force a necessary reality.** No entity need be necessary. There are
    models with an actual, ungrounded entity that need not exist (`bruteModel`), and models in
    which nothing actual is necessary and the totality of contingent things is an actual fact
-   that is neither necessary nor explained (`BruteTotality`).
+   that is neither necessary nor explained (`BruteTotality`). This is contingency of entities
+   and of the totality fact, not of everything. Where every alternative of the actual world
+   sees every alternative, the fact that a thing might not have existed cannot itself fail, and
+   both models carry such a fact (`necessary-contingency-1`). A necessary fact is not a
+   necessary entity: the two premises studied there that would turn one into the other are
+   each equivalent, under the same condition, to its own conclusion.
 
 2. **What forces it is a principle of sufficient reason, in one of two forms, and neither form
    implies the other** (`a4-fact-independence-1`, under a shared hypothesis schema).
@@ -63,8 +68,9 @@ of the two principles above. Nothing shows that it is one: uniqueness needs A3, 
 frame where necessity is degenerate; see `MAP.md` section 2). Nothing shows that it is personal,
 intelligent or good, that it has a will, or that it has any traditional divine attribute.
 Nothing shows that a brute fact or a brute modality is a contradiction, or that a link which
-does not necessitate is coherent or explains anything. "Absolute" is a structural term here, not
-a theological one.
+does not necessitate is coherent or explains anything. Nothing shows that real possibility has
+shared alternatives, or that a fact which cannot fail is anything that exists. "Absolute" is a
+structural term here, not a theological one.
 
 ## Where to read
 
